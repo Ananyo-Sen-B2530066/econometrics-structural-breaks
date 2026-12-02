@@ -121,6 +121,13 @@ STRUCTURAL-BREAKS/
 ├── results/
 │   ├── monte_carlo_raw.csv
 │   └── robustness_raw.csv
+├── dashboard/
+│   ├── app.py
+│   ├── data.py
+│   ├── theme.py
+│   ├── components.py
+│   ├── pages/
+│   └── assets/
 ├── scripts/
 │   ├── monte_carlo.py
 │   ├── robustness_analysis.py
@@ -187,6 +194,33 @@ python scripts/robustness_analysis.py
 
 Check the script-level configuration and output paths before running a full experiment, particularly if you want to reproduce the original replication counts.
 
+## Interactive Dashboard
+
+The repository includes a read-only Dash application that presents the saved simulation, robustness, and CPI results. It does not rerun any experiments.
+
+### Run locally
+
+From the repository root, with the virtual environment activated:
+
+```bash
+python dashboard/app.py
+```
+
+Then open <http://127.0.0.1:8050>. Stop the server with `Ctrl+C`.
+
+The app reads from `results/`, `outputs/tables/`, and `data/processed/`. As long as those files are present, no additional setup is required beyond installing the dependencies.
+
+### Pages
+
+| Page | What it shows |
+|---|---|
+| **Overview** | The three main findings and the structure of the study |
+| **CPI Explorer** | The Indian CPI series, the HAC-robust Wald test, the DP/BIC search, sensitivity checks, and residual diagnostics |
+| **Simulation Lab** | Representative samples and detection performance for the five Monte Carlo scenarios |
+| **Robustness** | Correct-break counts, location error, and runtime across the four robustness factors |
+
+The dashboard is a presentation layer, not a replacement for the notebook or the experiment scripts. It is intentionally read-only: it never rewrites results or launches a simulation.
+
 ## Dependencies
 
 The project uses Python and the following principal libraries:
@@ -200,6 +234,7 @@ The project uses Python and the following principal libraries:
 - ruptures
 - openpyxl
 - Jupyter and IPython kernel
+- Dash and Plotly (interactive dashboard)
 
 Exact package versions are listed in `requirements.txt`.
 
